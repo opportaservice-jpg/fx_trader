@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>FX TRADER – Formation Intensive en Trading à Bobo-Dioulasso</title>
+<meta name="description" content="Deux jours pour apprendre à trader le Forex et les cryptomonnaies, en présentiel, à la Maison de la Culture de Bobo-Dioulasso.">
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#101010;--card2:#161616;--line:#262626;--tx:#f4f4f4;--mut:#a0a0a0;--ac:#fff;--gold:#d9b45a;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5a5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top div{max-width:560px;margin:auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-style:italic;font-weight:900;letter-spacing:1px;line-height:1;cursor:pointer;background:linear-gradient(#fff,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{font-size:24px;display:block}.logo small{font-size:11px;letter-spacing:4px;display:block}
+.top a.lk{color:var(--mut);font-size:14px;text-decoration:none;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:0 18px 48px}
+.hero{padding:42px 0 26px;text-align:center;position:relative}
+.hero:before{content:"";position:absolute;inset:0 -18px auto;height:260px;background:radial-gradient(60% 100% at 50% 0,rgba(217,180,90,.14),transparent);pointer-events:none}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--gold);margin-bottom:18px;position:relative}
+h1{font-size:33px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px;position:relative}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mut);margin:0 0 24px;position:relative}
+h2{font-size:22px;margin:38px 0 6px;letter-spacing:-.3px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tile span{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}.tile b{font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.day{border-left:3px solid var(--gold)}
+.day h3{margin:0 0 2px;font-size:17px}.day .d{color:var(--gold);font-size:13px;margin-bottom:8px;display:block}
+ul{padding:0;margin:8px 0 0;list-style:none}li{padding:5px 0 5px 26px;position:relative}
+li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.price{font-size:40px;font-weight:800;letter-spacing:-1px}.price small{font-size:15px;color:var(--mut);font-weight:500}
+button,input{font:inherit;border-radius:12px}
+input{width:100%;padding:14px;background:#000;border:1px solid var(--line);color:var(--tx);margin:6px 0 14px;outline:0}
+input:focus{border-color:var(--gold)}
+label{font-size:14px;color:var(--mut)}
+.btn{display:block;width:100%;padding:16px;border:0;background:linear-gradient(#fff,#cfcfcf);color:#000;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none;border-radius:14px}
+.btn.wa{background:#25d366;color:#04210f}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.5}
+.btn.sm{display:inline-block;width:auto;padding:7px 14px;font-size:14px;margin:0;border-radius:10px}
+.note{border-radius:14px;padding:14px 16px;font-size:15px;margin:14px 0}
+.n-ok{background:#082a17;border:1px solid #14532d;color:#b8f5d0}
+.n-w{background:#2a1d00;border:1px solid #6b4a00;color:#ffdca0}
+.err{color:var(--bad);font-size:14px;min-height:22px}
+.steps{counter-reset:s;margin:0}.steps li{padding:10px 0 10px 44px;counter-increment:s}
+.steps li:before{content:counter(s);background:var(--card2);border:1px solid var(--line);color:var(--gold);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;top:8px;left:0;font-size:14px}
+.steps li.done:before{content:"✓";background:#082a17;color:var(--ok);border-color:#14532d}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.b-w{background:#3a2a00;color:var(--warn)}.b-o{background:#06301a;color:var(--ok)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.kv span{color:var(--mut)}.kv b{text-align:right}
+#qr{background:#fff;padding:12px;border-radius:14px;width:fit-content;margin:14px auto}
+.tk{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+video{width:100%;border-radius:14px;background:#111}
+.res{padding:16px;border-radius:14px;text-align:center;font-weight:800;font-size:20px;margin:10px 0}
+.hide{display:none}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+.fade{animation:f .4s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.tp{padding:10px 0;border-top:1px solid var(--line)}.tp b{display:block}.tp p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.sample{position:relative;background:#0b0b0b;border:1px dashed #555;border-radius:20px;padding:20px;margin:12px 0;overflow:hidden}
+.sample .tl2{display:flex;justify-content:space-between;align-items:center}
+.rib{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold);color:#000;font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 40px}
+#qrx{background:#fff;padding:10px;border-radius:12px;width:fit-content;margin:14px auto;opacity:.92}
+.ex{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.ex:first-child{border-top:0}
+.ex>span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--gold);display:grid;place-items:center;font-size:14px;font-weight:700}
+.ex p{margin:2px 0 0;color:var(--mut);font-size:15px}
+details.card{padding:14px 18px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
+</style></head><body>
+<div class="top"><div><div class="logo" id="lg"><b>FX</b><small>TRADER</small></div><a class="lk" id="tl"></a></div></div>
+<main id="app" class="fade"></main>
+<footer>© 2027 FX TRADER · Bobo-Dioulasso, Burkina Faso</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+const SB="https://edhfmgyqqrbgstmjvmlf.supabase.co", KEY="sb_publishable_-RG5T_mLfmXcEUEO3bpIlg_IK97RbJC";
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let info={price:"25000",whatsapp:""},me=null,tok=localStorage.fxt||"",atok=sessionStorage.fxa||"",stream=null,raf=0;
+const fmt=n=>Number(n).toLocaleString("fr-FR");
+async function rpc(fn,args={}){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+ const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||"net");return j}
+const msg=e=>({exists:"Ce numéro a déjà un compte. Connectez-vous plutôt.",bad_login:"Numéro ou mot de passe incorrect. Vérifiez et réessayez.",invalid:"Certaines informations semblent incorrectes.",auth:"Votre session a expiré, reconnectez-vous."}[e.message]||"Connexion impossible pour le moment. Vérifiez votre réseau et réessayez.");
+function stop(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function show(html,link){stop();app.className="";app.innerHTML=html;void app.offsetWidth;app.className="fade";scrollTo(0,0);
+ const l=$("#tl");l.textContent=link?link[0]:"";l.onclick=link?link[1]:null}
+$("#lg").onclick=()=>{location.hash==="#admin"?(location.hash=""):home()};
+
+/* ---------- Présentation ---------- */
+function home(){show(`
+<section class="hero"><span class="tag">Places limitées · 100 % présentiel</span>
+<h1>Apprenez à trader,<br><em>pas à deviner.</em></h1>
+<p class="lead">Une formation intensive de deux jours à Bobo-Dioulasso pour comprendre les marchés financiers, maîtriser MetaTrader 5 et passer vos premiers ordres avec méthode, même si vous partez de zéro.</p>
+<button class="btn" id="b1">Réserver mon ticket</button>
+<button class="btn ghost" id="b2">J’ai déjà un compte</button></section>
+
+<div class="grid">
+<div class="tile"><span>Dates</span><b>Sam. 13 &amp; dim. 14 février 2027</b></div>
+<div class="tile"><span>Horaires</span><b>09h00 – 16h00, les deux jours</b></div>
+<div class="tile"><span>Lieu</span><b>Maison de la Culture, Bobo-Dioulasso</b></div>
+<div class="tile"><span>Tarif</span><b>${fmt(info.price)} FCFA</b></div></div>
+
+<h2>Qu’est-ce que FX TRADER ?</h2>
+<p class="sub">FX TRADER est une formation pratique au trading : l’art d’acheter et de vendre des devises (Forex), des indices et des cryptomonnaies pour tirer profit de leurs variations de prix.</p>
+<div class="card"><p style="margin:0">Beaucoup de débutants se lancent seuls, copient des conseils trouvés sur internet et perdent leur argent, non pas parce que le trading est impossible, mais parce qu’ils n’ont ni méthode, ni outils, ni règles de protection. Pendant deux jours, nous prenons le temps de vous expliquer chaque notion simplement, puis vous la mettez en pratique <b>en direct</b>, avec un formateur à vos côtés.</p>
+<div class="sep"></div><p style="margin:0" class="mut">⚠️ Le trading comporte des risques de perte. Nous vous apprenons à les comprendre et à les limiter ; aucun gain n’est garanti.</p></div>
+
+<h2>Cette formation est faite pour vous si…</h2>
+<div class="card"><ul><li>Vous êtes <b>débutant complet</b> et ne savez pas par où commencer</li><li>Vous avez déjà essayé seul et perdu de l’argent faute de méthode</li><li>Vous voulez devenir <b>autonome</b> et comprendre chaque décision que vous prenez</li><li>Vous souhaitez une base solide avant d’investir votre argent</li></ul></div>
+
+<h2>Le programme, jour par jour</h2>
+<p class="sub">Chaque journée alterne explications simples et exercices pratiques.</p>
+<div class="card day"><h3>Jour 1 · Les fondamentaux &amp; les outils</h3><span class="d">Samedi 13 février 2027 · 09h00 – 16h00</span>
+<div class="tp"><b>Découvrir les marchés financiers</b><p>Comment fonctionnent le Forex (échange de devises), les indices boursiers et les cryptomonnaies, qui y participe et pourquoi les prix bougent.</p></div>
+<div class="tp"><b>Installer et maîtriser MetaTrader 5</b><p>La plateforme utilisée par des millions de traders. Nous l’installons ensemble sur votre appareil et vous apprenez à naviguer dedans en toute confiance.</p></div>
+<div class="tp"><b>Lire les graphiques et les chandeliers japonais</b><p>Savoir lire une bougie, comprendre ce qu’elle raconte du comportement des acheteurs et des vendeurs.</p></div>
+<div class="tp"><b>Lots, levier, spread et types d’ordres</b><p>Le vocabulaire indispensable, expliqué avec des exemples chiffrés : combien vous engagez, combien vous risquez, comment placer un ordre.</p></div></div>
+<div class="card day"><h3>Jour 2 · Stratégies &amp; gestion du risque</h3><span class="d">Dimanche 14 février 2027 · 09h00 – 16h00</span>
+<div class="tp"><b>Analyse technique : supports, résistances, tendances</b><p>Repérer les zones clés d’un graphique et identifier si le marché monte, descend ou hésite.</p></div>
+<div class="tp"><b>Gestion du risque (Money Management)</b><p>Calculer précisément votre Stop Loss et votre Take Profit pour protéger votre capital et fixer vos objectifs avant d’entrer en position.</p></div>
+<div class="tp"><b>Psychologie du trader</b><p>Peur, avidité, précipitation : les erreurs classiques des débutants et comment les éviter.</p></div>
+<div class="tp"><b>Séance pratique en direct &amp; attestations</b><p>Vous passez vos premiers ordres en conditions réelles de marché, puis chaque participant reçoit son attestation.</p></div></div>
+
+<h2>Comment réserver votre place</h2>
+<p class="sub">Un parcours simple, en quatre étapes. Vous n’avez rien à imprimer.</p>
+<div class="card"><ul class="steps">
+<li><b>Vous créez votre compte</b><br><span class="mut">Cliquez sur « Réserver mon ticket », renseignez votre nom, votre téléphone, votre WhatsApp et choisissez un mot de passe.</span></li>
+<li><b>Vous vous connectez</b><br><span class="mut">Avec votre numéro et votre mot de passe, vous accédez à votre espace et voyez les détails de votre ticket.</span></li>
+<li><b>Vous réservez sur WhatsApp</b><br><span class="mut">Un bouton ouvre WhatsApp avec un message déjà rédigé. Vous l’envoyez, et notre équipe vous explique comment régler les ${fmt(info.price)} FCFA.</span></li>
+<li><b>Vous recevez votre QR code</b><br><span class="mut">Une fois le paiement confirmé, votre ticket apparaît dans votre espace. Vous pouvez le télécharger.</span></li></ul></div>
+
+<h2>Votre ticket, expliqué</h2>
+<p class="sub">Voici à quoi ressemblera votre ticket (exemple fictif). Chaque élément a un rôle précis.</p>
+<div class="sample"><div class="rib">EXEMPLE</div>
+<div class="tl2"><div class="logo"><b>FX</b><small>TRADER</small></div><span class="badge b-o">Ticket valide</span></div>
+<div id="qrx"></div><div class="tk">FX-A7K2M9</div>
+<div class="mut" style="text-align:center">Awa TRAORÉ<br>13 &amp; 14 février 2027 · 09h00 – 16h00<br>Maison de la Culture, Bobo-Dioulasso</div></div>
+<div class="card">
+<div class="ex"><span>1</span><div><b>Le QR code</b><p>C’est votre « clé d’entrée ». À l’accueil, notre équipe le scanne avec un téléphone : en une seconde, le système vérifie que votre place est bien payée.</p></div></div>
+<div class="ex"><span>2</span><div><b>Le code du ticket (ex. FX-A7K2M9)</b><p>Votre numéro unique, composé de FX- et de 6 caractères. Il est lié à vous seul. Si votre écran est cassé ou votre QR illisible, on peut saisir ce code à la main.</p></div></div>
+<div class="ex"><span>3</span><div><b>Votre nom</b><p>Il permet de vérifier votre identité à l’entrée.</p></div></div>
+<div class="ex"><span>4</span><div><b>Le statut du ticket</b><p><b>À réserver</b> : votre compte existe, il reste à réserver et payer. <b>Confirmé</b> : paiement reçu, votre QR code est disponible. Un ticket ne peut être utilisé <b>qu’une seule fois</b> : un ticket copié ou partagé sera refusé à la deuxième présentation.</p></div></div></div>
+
+<h2>Vos identifiants de connexion</h2>
+<div class="card"><div class="ex"><span>📞</span><div><b>Votre numéro de téléphone</b><p>C’est votre identifiant. Utilisez un numéro que vous gardez, celui de votre Mobile Money de préférence.</p></div></div>
+<div class="ex"><span>💬</span><div><b>Votre numéro WhatsApp</b><p>Nous vous y ajoutons au groupe de la formation et pouvons vous y envoyer les informations pratiques.</p></div></div>
+<div class="ex"><span>🔒</span><div><b>Votre mot de passe</b><p>Vous seul le connaissez. Il protège votre ticket. Gardez-le précieusement : vous pourrez retrouver et télécharger votre QR code à tout moment en vous reconnectant.</p></div></div></div>
+
+<h2>Le jour de la formation</h2>
+<div class="card"><ul><li>Arrivez un peu avant <b>09h00</b> à la Maison de la Culture de Bobo-Dioulasso</li><li>Présentez votre QR code (sur votre téléphone ou en capture d’écran)</li><li>Apportez un <b>smartphone ou ordinateur portable chargé</b>, et un bloc-notes</li><li>Repartez avec votre attestation de participation</li></ul></div>
+
+<h2>Questions fréquentes</h2>
+<details class="card"><summary>Dois-je déjà connaître le trading ?</summary><p>Non. La formation part de zéro et chaque terme est expliqué.</p></details>
+<details class="card"><summary>Comment puis-je payer ?</summary><p>Notre équipe vous guide sur WhatsApp après votre demande de réservation, avec les moyens de paiement disponibles (Mobile Money).</p></details>
+<details class="card"><summary>J’ai perdu mon QR code, que faire ?</summary><p>Aucun souci : reconnectez-vous avec votre numéro et votre mot de passe, votre ticket est toujours là et téléchargeable.</p></details>
+<details class="card"><summary>Quand mon QR code apparaît-il ?</summary><p>Dès que notre équipe confirme la réception de votre paiement. Vous pouvez actualiser votre espace pour voir le changement.</p></details>
+<details class="card"><summary>Puis-je gagner de l’argent après la formation ?</summary><p>Nous vous donnons les connaissances et les outils pour trader avec méthode. Les résultats dépendent de votre pratique et le trading comporte toujours des risques ; nous ne promettons aucun gain.</p></details>
+
+<div class="card" style="text-align:center;border-color:#3a3017;margin-top:30px">
+<div class="mut">Formation complète · 2 jours</div><div class="price">${fmt(info.price)} <small>FCFA</small></div>
+<div class="mut">Formateur présent · pratique en direct · attestation</div>
+<button class="btn" id="b3">Réserver mon ticket</button></div>`,["Connexion",()=>form("login")]);
+ new QRCode($("#qrx"),{text:"FX-EXEMPLE-NON-VALIDE",width:150,height:150,correctLevel:QRCode.CorrectLevel.M});
+ $("#b1").onclick=$("#b3").onclick=()=>form("reg");$("#b2").onclick=()=>form("login")}
+
+/* ---------- Inscription / connexion ---------- */
+function form(m,pre){const r=m==="reg";pre=pre||{};show(`<div style="padding-top:28px">
+<h1 style="font-size:28px">${r?"Créons votre compte":"Bon retour parmi nous"}</h1>
+<p class="lead" style="margin-bottom:18px">${r?"Quelques informations suffisent pour préparer votre réservation. Cela prend moins d’une minute.":"Connectez-vous avec votre numéro de téléphone pour retrouver votre réservation."}</p>
+${pre.ok?`<div class="note n-ok">🎉 <b>Bienvenue ${esc(pre.name)} !</b> Votre compte est bien créé. Connectez-vous maintenant pour accéder à votre réservation.</div>`:""}
+<div class="card">
+${r?'<label>Nom et prénoms</label><input id="n" autocomplete="name" placeholder="Ex : Awa Traoré">':''}
+<label>Numéro de téléphone${r?" (Appels / Mobile Money)":""}</label><input id="p" inputmode="tel" autocomplete="tel" placeholder="Ex : 70 00 00 00" value="${esc(pre.phone||"")}">
+${r?'<label>Numéro WhatsApp</label><input id="w" inputmode="tel" placeholder="Pour vous ajouter au groupe de la formation">':''}
+<label>Mot de passe</label><input id="pw" type="password" autocomplete="${r?"new-password":"current-password"}" placeholder="${r?"4 caractères minimum":"Votre mot de passe"}">
+${r?'<label>Confirmez le mot de passe</label><input id="pw2" type="password" autocomplete="new-password">':''}
+<div class="err" id="e"></div><button class="btn" id="go">${r?"Créer mon compte":"Me connecter"}</button></div>
+<button class="btn ghost" id="sw">${r?"J’ai déjà un compte":"Je n’ai pas encore de compte"}</button></div>`,["Accueil",home]);
+ $("#sw").onclick=()=>form(r?"login":"reg");
+ $("#go").onclick=async()=>{const e=$("#e"),b=$("#go");e.textContent="";const pw=$("#pw").value;
+ if(r&&pw!==$("#pw2").value){e.textContent="Les deux mots de passe ne sont pas identiques.";return}
+ b.disabled=true;b.textContent="Un instant…";
+ try{if(r){const n=$("#n").value.trim(),p=$("#p").value;await rpc("fx_register",{p_name:n,p_phone:p,p_wa:$("#w").value,p_password:pw});form("login",{ok:1,name:n.split(" ")[0],phone:p})}
+ else{const j=await rpc("fx_login",{p_phone:$("#p").value,p_password:pw});tok=j.token;localStorage.fxt=tok;me=j.me;space()}}
+ catch(x){e.textContent=msg(x);b.disabled=false;b.textContent=r?"Créer mon compte":"Me connecter"}}}
+
+/* ---------- Espace participant ---------- */
+async function boot(){try{info=await rpc("fx_info")||info}catch(e){}
+ if(location.hash==="#admin")return adminLogin();
+ if(tok){try{me=await rpc("fx_me",{p_token:tok});return space()}catch(e){localStorage.removeItem("fxt");tok=""}}home()}
+function logout(){localStorage.removeItem("fxt");tok="";me=null;home()}
+function waLink(){const t=`Bonjour l’équipe FX TRADER 👋\n\nJe m’appelle ${me.name} et je souhaite réserver ma place pour la *Formation Intensive en Trading* des 13 et 14 février 2027 à la Maison de la Culture de Bobo-Dioulasso (${fmt(info.price)} FCFA).\n\n📞 Mon numéro : ${me.phone}\n\nPouvez-vous m’indiquer la marche à suivre pour le paiement ? Merci beaucoup !`;
+ return `https://wa.me/${String(info.whatsapp||"").replace(/\D/g,"")}?text=${encodeURIComponent(t)}`}
+function space(){if(me.status==="paid")return ticket();
+ show(`<div style="padding-top:26px"><span class="tag" style="margin-bottom:8px">Mon espace</span>
+<h1 style="font-size:28px">Bonjour ${esc(me.name.split(" ")[0])} 👋</h1>
+<p class="lead">Votre compte est prêt. Il ne reste qu’à réserver votre place : cela se fait en quelques minutes sur WhatsApp.</p>
+<div class="card" style="border-color:#3a3017"><div class="hd"><b>Votre ticket</b><span class="badge b-w">À réserver</span></div>
+<div class="sep"></div>
+<div class="kv"><span>Formation</span><b>Formation Intensive en Trading<br>(Forex &amp; Crypto)</b></div>
+<div class="kv"><span>Dates</span><b>Sam. 13 &amp; dim. 14 février 2027</b></div>
+<div class="kv"><span>Horaires</span><b>09h00 – 16h00</b></div>
+<div class="kv"><span>Lieu</span><b>Maison de la Culture, Bobo-Dioulasso</b></div>
+<div class="kv"><span>Participant</span><b>${esc(me.name)}</b></div>
+<div class="sep"></div>
+<div class="kv"><span>Prix</span><b style="font-size:22px">${fmt(info.price)} FCFA</b></div>
+<a class="btn wa" id="rs" href="${esc(waLink())}" target="_blank" rel="noopener">Réserver ma place sur WhatsApp</a>
+<p class="mut" style="text-align:center;margin:10px 0 0">Un message est déjà prêt : il vous suffit de l’envoyer.</p></div>
+<h2 style="margin-top:28px">Comment ça se passe ?</h2>
+<div class="card"><ul class="steps">
+<li class="done"><b>Compte créé</b><br><span class="mut">Vos informations sont enregistrées.</span></li>
+<li><b>Vous nous écrivez sur WhatsApp</b><br><span class="mut">Via le bouton ci-dessus, en un clic.</span></li>
+<li><b>Vous réglez votre inscription</b><br><span class="mut">Notre équipe vous guide pour le paiement.</span></li>
+<li><b>Vous recevez votre QR code</b><br><span class="mut">Il sera disponible ici, à présenter à l’entrée.</span></li></ul></div>
+<div class="card"><b>À apporter le jour J</b><ul><li>Un smartphone ou un ordinateur portable chargé</li><li>Un bloc-notes et de quoi écrire</li></ul></div>
+<button class="btn ghost" id="rl">Actualiser mon statut</button>
+<button class="btn ghost" id="lo">Me déconnecter</button></div>`,["Déconnexion",logout]);
+ $("#lo").onclick=logout;$("#rl").onclick=async()=>{try{me=await rpc("fx_me",{p_token:tok});space()}catch(e){logout()}}}
+
+function ticket(){show(`<div style="padding-top:26px"><span class="tag" style="margin-bottom:8px">Inscription confirmée</span>
+<h1 style="font-size:28px">C’est confirmé, ${esc(me.name.split(" ")[0])} 🎉</h1>
+<p class="lead">Votre place est réservée. Présentez ce QR code à l’entrée le jour de la formation.</p>
+<div class="card" style="text-align:center"><span class="badge b-o">Ticket valide</span><div id="qr"></div><div class="tk">${esc(me.ticket)}</div>
+<p class="mut">${esc(me.name)}<br>13 &amp; 14 février 2027 · 09h00 – 16h00<br>Maison de la Culture, Bobo-Dioulasso</p></div>
+<button class="btn" id="dl">Télécharger mon ticket</button><button class="btn ghost" id="lo">Me déconnecter</button></div>`,["Déconnexion",logout]);
+ new QRCode($("#qr"),{text:me.ticket,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});$("#lo").onclick=logout;
+ $("#dl").onclick=()=>{const q=$("#qr canvas"),c=document.createElement("canvas");c.width=600;c.height=860;const x=c.getContext("2d");
+  x.fillStyle="#000";x.fillRect(0,0,600,860);x.fillStyle="#fff";x.textAlign="center";
+  x.font="italic 900 72px sans-serif";x.fillText("FX",300,110);x.font="italic 900 36px sans-serif";x.fillText("T R A D E R",300,160);
+  x.fillRect(100,200,400,400);x.drawImage(q,120,220,360,360);
+  x.font="bold 44px monospace";x.fillText(me.ticket,300,670);x.font="bold 30px sans-serif";x.fillText(me.name,300,725);
+  x.font="22px sans-serif";x.fillStyle="#aaa";x.fillText("13–14 Février 2027 · Maison de la Culture · Bobo-Dioulasso",300,780);x.fillText("09h00 – 16h00",300,815);
+  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="ticket-"+me.ticket+".png";a.click()}}
+
+/* ---------- Organisateur (#admin) ---------- */
+function adminLogin(){stop();show(`<h2 style="padding-top:24px">Espace organisateur</h2><div class="card"><label>Mot de passe</label><input id="ap" type="password"><div class="err" id="e"></div><button class="btn" id="go">Entrer</button></div><button class="btn ghost" id="bk">Accueil</button>`);
+ $("#bk").onclick=()=>{location.hash="";home()};
+ $("#go").onclick=async()=>{try{atok=await rpc("fx_admin_login",{p_password:$("#ap").value});sessionStorage.fxa=atok;admin()}catch(x){$("#e").textContent=msg(x)}}}
+async function admin(){stop();if(!atok)return adminLogin();let L;try{L=await rpc("fx_admin_list",{p_token:atok})}catch(e){atok="";return adminLogin()}
+ const paid=L.filter(x=>x.status==="paid").length,sub=L.filter(x=>x.status==="submitted").length;
+ show(`<h2>Espace organisateur</h2><div class="card">${L.length} inscrits · ${sub} à vérifier · ${paid} payés (${fmt(paid*Number(info.price))}) · ${L.filter(x=>x.in).length} entrés</div>
+<button class="btn" id="sc">Scanner un QR code</button><button class="btn ghost" id="rl">Actualiser</button>
+<div class="card">${L.map(x=>`<div class="row"><div><b>${esc(x.name)}</b><br><span class="mut">${esc(x.phone)} · ${esc(x.ticket)}${x.in?" · ✔ entré":""}${x.ref?"<br>"+esc(x.op)+" : "+esc(x.ref):""}</span></div>
+<button class="btn sm ${x.status==="paid"?"ghost":""}" data-id="${esc(x.id)}" data-p="${x.status==="paid"?0:1}">${x.status==="paid"?"Payé ✓":"Confirmer"}</button></div>`).join("")||'<span class="mut">Aucun inscrit.</span>'}</div>`,["Accueil",()=>{location.hash="";home()}]);
+ $("#sc").onclick=scan;$("#rl").onclick=admin;
+ document.querySelectorAll("[data-id]").forEach(b=>b.onclick=async()=>{await rpc("fx_admin_set_paid",{p_token:atok,p_id:b.dataset.id,p_paid:b.dataset.p==="1"});admin()})}
+function scan(){show(`<h2>Scanner l’entrée</h2><video id="v" playsinline muted></video><canvas id="c" class="hide"></canvas><div id="r"></div>
+<div class="card"><label>Ou saisir le code du ticket</label><input id="m" placeholder="FX-XXXXXX" style="text-transform:uppercase"><button class="btn" id="ok">Vérifier</button></div><button class="btn ghost" id="bk">Retour</button>`);
+ $("#bk").onclick=admin;$("#ok").onclick=()=>check($("#m").value);let busy=false;
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(s=>{stream=s;const v=$("#v");v.srcObject=s;v.play();const c=$("#c"),x=c.getContext("2d",{willReadFrequently:true});
+ (function tick(){raf=requestAnimationFrame(tick);if(busy||v.readyState<2)return;c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);
+ const k=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(k&&k.data){busy=true;check(k.data).then(()=>setTimeout(()=>busy=false,2500))}})()
+ }).catch(()=>{$("#v").outerHTML='<p class="mut">Caméra indisponible : saisissez le code ci-dessous.</p>'})}
+async function check(t){let j;try{j=await rpc("fx_admin_checkin",{p_token:atok,p_ticket:t})}catch(e){return}
+ const M={ok:["✅ VALIDE","var(--ok)"],used:["⚠️ DÉJÀ UTILISÉ","var(--warn)"],unpaid:["⚠️ NON PAYÉ","var(--warn)"],invalid:["❌ TICKET INVALIDE","var(--bad)"]}[j.result];
+ $("#r").innerHTML=`<div class="res" style="border:2px solid ${M[1]};color:${M[1]}">${M[0]}${j.name?"<br><small>"+esc(j.name)+"</small>":""}</div>`}
+
+window.onhashchange=()=>location.reload();
+boot();
+</script></body></html>
