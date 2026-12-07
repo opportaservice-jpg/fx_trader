@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>Mes billets — FX TRADER</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--navy:#07152f;--navy2:#0d2348;--cyan:#23d5e8;--muted:#9aabc7;--white:#f7fbff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123968 0,#07152f 42%,#050d1e 100%);font-family:Arial,Helvetica,sans-serif;color:var(--white);min-height:100vh}
+.wrap{width:min(760px,100%);margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--cyan)}.logout{border:1px solid var(--line);background:transparent;color:#dbe9ff;border-radius:10px;padding:10px 12px}
+.hero{background:linear-gradient(135deg,rgba(23,60,107,.95),rgba(9,28,59,.95));border:1px solid rgba(35,213,232,.25);border-radius:22px;padding:24px;margin-bottom:18px;box-shadow:0 18px 50px #0004}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:28px;margin:9px 0}.hero p{color:#c4d3e9;line-height:1.5;margin:0}
+.price{font-size:24px;font-weight:900;margin-top:18px}.price small{font-size:12px;color:var(--muted);font-weight:500}
+.panel{background:rgba(10,27,56,.88);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.panel h2{font-size:18px;margin:0 0 8px}.hint{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
+label{display:block;font-size:13px;color:#d6e4f8;margin:12px 0 7px}input{width:100%;background:#07152f;border:1px solid #29446c;border-radius:12px;padding:14px;color:white;font-size:16px;outline:none}input:focus{border-color:var(--cyan)}
+button.primary{width:100%;border:0;border-radius:12px;padding:15px 16px;background:linear-gradient(90deg,#14b9d0,#38e0e8);color:#042037;font-size:15px;font-weight:900;margin-top:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.status{display:none;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:13px;line-height:1.45}.status.show{display:block}.status.error{background:#4a1725;color:#ffdbe3}.status.info{background:#102d4c;color:#d8f5ff}.status.ok{background:#123c36;color:#c9fff0}
+.list{display:grid;gap:14px}.empty{padding:20px;text-align:center;border:1px dashed #395273;border-radius:14px;color:var(--muted);font-size:14px}
+.ticket{background:#f5f8ff;color:#10213b;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px #0004}.ticket-head{padding:15px 17px;background:linear-gradient(100deg,#0b244a,#174875);color:white;display:flex;justify-content:space-between;align-items:center;gap:10px}.ticket-head strong{letter-spacing:1.5px}.paid{font-size:10px;background:#b7ffeb;color:#07543e;padding:6px 9px;border-radius:30px;font-weight:900}.pending{font-size:10px;background:#ffe7ae;color:#714600;padding:6px 9px;border-radius:30px;font-weight:900}
+.ticket-body{display:grid;grid-template-columns:1fr 118px;gap:12px;padding:17px}.ticket-name{font-size:20px;font-weight:900;margin:4px 0 12px;overflow-wrap:anywhere}.meta{font-size:11px;color:#64748b;margin-top:9px}.code{font-family:monospace;font-weight:800;font-size:13px;letter-spacing:1px}.qrbox{background:white;border:1px solid #dce5f1;border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:118px;padding:5px}.qrbox canvas{max-width:100%;height:auto}.ticket-foot{border-top:1px dashed #c7d3e2;padding:12px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:#60718b}
+.download{background:#0c2d55;color:white;border:0;border-radius:9px;padding:9px 11px;font-weight:800;cursor:pointer}.verify{background:transparent;border:1px solid #23476e;color:#bceefa;padding:9px 12px;border-radius:9px}
+.note{font-size:11px;color:#8297b7;text-align:center;line-height:1.5;margin-top:24px}
+@media(max-width:420px){.ticket-body{grid-template-columns:1fr 100px;padding:13px}.ticket-name{font-size:17px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><div class="brand">FX <span>TRADER</span></div><button class="logout" id="logout">Déconnexion</button></header>
+ <section class="hero">
+  <div class="eyebrow">13 & 14 février 2027 · Formation pratique</div>
+  <h1>Mes billets</h1>
+  <p>Réservez votre place, retrouvez vos billets et téléchargez-les sur votre téléphone. Chaque billet possède son propre QR code.</p>
+  <div class="price">25 000 FCFA <small>/ billet</small></div>
+ </section>
+
+ <section class="panel">
+  <h2>Réserver une place</h2>
+  <p class="hint">Saisissez le nom qui doit apparaître sur ce billet. Vous pouvez réserver plusieurs places en répétant l'opération, avec un nom différent pour chaque billet si vous le souhaitez.</p>
+  <label for="attendee">Nom et prénom du participant</label>
+  <input id="attendee" type="text" maxlength="120" autocomplete="name" placeholder="Ex. : Amadou Ouédraogo">
+  <button class="primary" id="reserve">Réserver ma place · 25 000 FCFA</button>
+  <div id="message" class="status"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Vos billets enregistrés</h2>
+  <p class="hint">Les billets confirmés restent attachés à votre compte. Connectez-vous à nouveau pour les retrouver.</p>
+  <div id="tickets" class="list"><div class="empty">Chargement de vos billets…</div></div>
+  <button class="verify" id="refresh" style="margin-top:14px">Actualiser mes billets</button>
+ </section>
+ <p class="note">Un billet n'est validé qu'après confirmation effective du paiement par SasPay. Gardez le QR code personnel et présentez-le à l'entrée.</p>
+</div>
+<script>
+const BASE="https://edhfmgyqqrbgstmjvmlf.supabase.co/functions/v1";
+const token=localStorage.getItem("fxtrader_session_token");
+const participantRaw=localStorage.getItem("fxtrader_participant");
+const $=id=>document.getElementById(id);
+if(!token){location.replace("connexion.html");}
+function show(text,type="info"){const el=$("message");el.textContent=text;el.className="status show "+type;}
+function hide(){ $("message").className="status"; }
+async function post(url,body,auth=false){
+ const headers={"Content-Type":"application/json"};
+ if(auth)headers.Authorization="Bearer "+token;
+ const r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body)});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(data.message||data.error||"Une erreur est survenue.");
+ return data;
+}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function drawQR(canvas,code){
+ if(typeof QRCode==="undefined")throw new Error("La bibliothèque QR code n'a pas pu être chargée. Vérifiez votre connexion Internet puis actualisez.");
+ const holder=document.createElement("div");
+ new QRCode(holder,{text:String(code),width:108,height:108,colorDark:"#0b244a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+ let generated=holder.querySelector("canvas");
+ if(!generated){
+  const img=holder.querySelector("img");
+  if(!img)throw new Error("Impossible de générer le QR code.");
+  await new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth)resolve();else{img.onload=resolve;img.onerror=reject;}});
+  generated=document.createElement("canvas");
+  generated.width=108;generated.height=108;
+  generated.getContext("2d").drawImage(img,0,0,108,108);
+ }
+ canvas.replaceWith(generated);
+}
+function downloadTicket(ticket){
+ const node=document.querySelector('[data-ticket="'+ticket.id+'"]');
+ if(!node)return;
+ const canvas=node.querySelector("canvas");
+ if(!canvas){show("Le QR code n'est pas encore prêt. Actualisez la page.","error");return;}
+ const out=document.createElement("canvas");out.width=1000;out.height=560;
+ const ctx=out.getContext("2d");
+ ctx.fillStyle="#f5f8ff";ctx.fillRect(0,0,out.width,out.height);
+ ctx.fillStyle="#0b244a";ctx.fillRect(0,0,out.width,115);
+ ctx.fillStyle="#ffffff";ctx.font="bold 38px Arial";ctx.fillText("FX TRADER",45,70);
+ ctx.font="bold 22px Arial";ctx.fillText("BILLET D'ACCÈS · 13 & 14 FÉVRIER 2027",45,100);
+ ctx.fillStyle="#142944";ctx.font="bold 42px Arial";ctx.fillText(ticket.attendee_name,45,205,640);
+ ctx.font="bold 25px monospace";ctx.fillText(ticket.ticket_code,45,275);
+ ctx.font="24px Arial";ctx.fillText("Formation pratique en trading",45,345);
+ ctx.font="bold 26px Arial";ctx.fillText("25 000 FCFA · PAYÉ",45,420);
+ ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("Présentez ce QR code à l'entrée.",45,480);
+ ctx.drawImage(canvas,745,190,205,205);
+ const a=document.createElement("a");a.download="FX-TRADER-"+ticket.ticket_code+".png";a.href=out.toDataURL("image/png");a.click();
+}
+let currentTickets=[];
+async function loadTickets(){
+ try{
+  const data=await post(BASE+"/fx-tickets",{action:"list",token});
+  currentTickets=Array.isArray(data.tickets)?data.tickets:[];
+  const root=$("tickets");
+  if(!currentTickets.length){root.innerHTML='<div class="empty">Vous n’avez pas encore de billet. Cliquez sur « Réserver ma place » pour commencer.</div>';return;}
+  root.innerHTML="";
+  for(const t of currentTickets){
+   const isPaid=t.status==="paid";
+   const card=document.createElement("article");card.className="ticket";card.dataset.ticket=t.id;
+   card.innerHTML='<div class="ticket-head"><strong>FX TRADER · BILLET</strong><span class="'+(isPaid?"paid":"pending")+'">'+(isPaid?"PAIEMENT CONFIRMÉ":"EN ATTENTE")+'</span></div>'+
+    '<div class="ticket-body"><div><div class="meta">PARTICIPANT</div><div class="ticket-name">'+safe(t.attendee_name)+'</div><div class="meta">NUMÉRO DU BILLET</div><div class="code">'+safe(t.ticket_code)+'</div><div class="meta">13 & 14 FÉVRIER 2027</div><div class="meta">'+(isPaid?"Montant payé : ":"Montant à régler : ")+Number(t.amount||25000).toLocaleString("fr-FR")+' FCFA</div></div>'+
+    '<div class="qrbox">'+(isPaid?'<canvas width="108" height="108"></canvas>':'<span style="font-size:11px;color:#718096;text-align:center">QR disponible après paiement</span>')+'</div></div>'+
+    '<div class="ticket-foot"><span>'+(isPaid?"Billet valide":"Finalisez votre paiement")+'</span>'+(isPaid?'<button class="download">Télécharger</button>':'<button class="verify">Vérifier</button>')+'</div>';
+   root.appendChild(card);
+   if(isPaid){const canvas=card.querySelector("canvas");await drawQR(canvas,t.ticket_code);card.querySelector(".download").addEventListener("click",()=>downloadTicket(t));}
+   else card.querySelector(".verify").addEventListener("click",()=>verifyTicket(t.id));
+  }
+ }catch(e){$("tickets").innerHTML='<div class="empty">'+safe(e.message)+'</div>';}
+}
+async function verifyTicket(ticketId){
+ try{
+  show("Vérification du paiement auprès de SasPay…");
+  const result=await post(BASE+"/fx-pay",{action:"verify_ticket",token,ticket_id:ticketId});
+  if(result.paid){show("Paiement confirmé. Votre billet est disponible ci-dessous.","ok");}
+  else show("Le paiement n'est pas encore confirmé. Si vous venez de payer, patientez puis actualisez.","info");
+  await loadTickets();
+ }catch(e){show(e.message,"error");}
+}
+$("reserve").addEventListener("click",async()=>{
+ const name=$("attendee").value.trim();
+ if(name.length<2){show("Veuillez saisir le nom complet du participant.","error");$("attendee").focus();return;}
+ const btn=$("reserve");btn.disabled=true;btn.textContent="Préparation du paiement…";hide();
+ try{
+  const returnUrl=location.origin+location.pathname+"?retour=1";
+  const result=await post(BASE+"/fx-pay",{action:"create_ticket",token,attendee_name:name,return_url:returnUrl});
+  if(!result.checkout_url||!result.ticket_id)throw new Error("La session de paiement n'a pas été créée correctement.");
+  sessionStorage.setItem("fxtrader_pending_ticket",result.ticket_id);
+  location.href=result.checkout_url;
+ }catch(e){show(e.message,"error");btn.disabled=false;btn.textContent="Réserver ma place · 25 000 FCFA";}
+});
+$("refresh").addEventListener("click",loadTickets);
+$("logout").addEventListener("click",async()=>{
+ try{await post(BASE+"/fx-trader-auth",{action:"logout"},true);}catch(_){}
+ localStorage.removeItem("fxtrader_session_token");localStorage.removeItem("fxtrader_participant");location.replace("connexion.html");
+});
+(async()=>{
+ const params=new URLSearchParams(location.search);
+ const ticketId=params.get("ticket_id")||sessionStorage.getItem("fxtrader_pending_ticket");
+ if(params.get("retour")==="1"&&ticketId){
+  history.replaceState({},document.title,location.pathname);
+  show("Retour de SasPay : vérification du paiement…");
+  await verifyTicket(ticketId);
+  sessionStorage.removeItem("fxtrader_pending_ticket");
+ }else await loadTickets();
+})();
+</script>
+</body>
+</html>
