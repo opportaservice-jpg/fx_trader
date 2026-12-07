@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000">
+<title>Mes billets – FX TRADER</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#101010;--card2:#161616;--line:#262626;--tx:#f4f4f4;--mut:#a0a0a0;--ac:#fff;--gold:#d9b45a;--ok:#3ddc84;--warn:#ffb020;--bad:#ff5a5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top div{max-width:560px;margin:auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-style:italic;font-weight:900;letter-spacing:1px;line-height:1;cursor:pointer;background:linear-gradient(#fff,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{font-size:24px;display:block}.logo small{font-size:11px;letter-spacing:4px;display:block}
+.top a.lk{color:var(--mut);font-size:14px;text-decoration:none;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:0 18px 48px}
+.hero{padding:42px 0 26px;text-align:center;position:relative}
+.hero:before{content:"";position:absolute;inset:0 -18px auto;height:260px;background:radial-gradient(60% 100% at 50% 0,rgba(217,180,90,.14),transparent);pointer-events:none}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--gold);margin-bottom:18px;position:relative}
+h1{font-size:33px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px;position:relative}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mut);margin:0 0 24px;position:relative}
+h2{font-size:22px;margin:38px 0 6px;letter-spacing:-.3px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tile span{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}.tile b{font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.day{border-left:3px solid var(--gold)}
+.day h3{margin:0 0 2px;font-size:17px}.day .d{color:var(--gold);font-size:13px;margin-bottom:8px;display:block}
+ul{padding:0;margin:8px 0 0;list-style:none}li{padding:5px 0 5px 26px;position:relative}
+li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.price{font-size:40px;font-weight:800;letter-spacing:-1px}.price small{font-size:15px;color:var(--mut);font-weight:500}
+button,input{font:inherit;border-radius:12px}
+input{width:100%;padding:14px;background:#000;border:1px solid var(--line);color:var(--tx);margin:6px 0 14px;outline:0}
+input:focus{border-color:var(--gold)}
+label{font-size:14px;color:var(--mut)}
+.btn{display:block;width:100%;padding:16px;border:0;background:linear-gradient(#fff,#cfcfcf);color:#000;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none;border-radius:14px}
+.btn.wa{background:#25d366;color:#04210f}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.5}
+.btn.sm{display:inline-block;width:auto;padding:7px 14px;font-size:14px;margin:0;border-radius:10px}
+.note{border-radius:14px;padding:14px 16px;font-size:15px;margin:14px 0}
+.n-ok{background:#082a17;border:1px solid #14532d;color:#b8f5d0}
+.n-w{background:#2a1d00;border:1px solid #6b4a00;color:#ffdca0}
+.err{color:var(--bad);font-size:14px;min-height:22px}
+.steps{counter-reset:s;margin:0}.steps li{padding:10px 0 10px 44px;counter-increment:s}
+.steps li:before{content:counter(s);background:var(--card2);border:1px solid var(--line);color:var(--gold);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;top:8px;left:0;font-size:14px}
+.steps li.done:before{content:"✓";background:#082a17;color:var(--ok);border-color:#14532d}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.b-w{background:#3a2a00;color:var(--warn)}.b-o{background:#06301a;color:var(--ok)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.kv span{color:var(--mut)}.kv b{text-align:right}
+#qr{background:#fff;padding:12px;border-radius:14px;width:fit-content;margin:14px auto}
+.tk{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+video{width:100%;border-radius:14px;background:#111}
+.res{padding:16px;border-radius:14px;text-align:center;font-weight:800;font-size:20px;margin:10px 0}
+.hide{display:none}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+.fade{animation:f .4s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.tp{padding:10px 0;border-top:1px solid var(--line)}.tp b{display:block}.tp p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.sample{position:relative;background:#0b0b0b;border:1px dashed #555;border-radius:20px;padding:20px;margin:12px 0;overflow:hidden}
+.sample .tl2{display:flex;justify-content:space-between;align-items:center}
+.rib{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold);color:#000;font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 40px}
+#qrx{background:#fff;padding:10px;border-radius:12px;width:fit-content;margin:14px auto;opacity:.92}
+.ex{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.ex:first-child{border-top:0}
+.ex>span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--gold);display:grid;place-items:center;font-size:14px;font-weight:700}
+.ex p{margin:2px 0 0;color:var(--mut);font-size:15px}
+details.card{padding:14px 18px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
+main{max-width:640px}
+.hero h1{font-size:38px}.hero .lead{font-size:18px}
+.big{font-size:17px;line-height:1.75}
+h2.k{font-size:26px;margin-top:48px}
+.sc{display:flex;gap:14px}.sc .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--card2);border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.sc b{display:block;font-size:17px}.sc p{margin:2px 0 0;color:var(--mut)}
+.tm{position:relative;background:linear-gradient(160deg,#171717,#0b0b0b);border:1px solid #3a3017;border-radius:22px;padding:22px 18px;text-align:center;overflow:hidden;margin:18px 0}
+.tm .wm{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold);color:#000;font-size:11px;font-weight:800;letter-spacing:2px;padding:3px 40px}
+.tm .hd{margin-bottom:12px}
+.tq{background:#fff;border-radius:14px;padding:10px;width:176px;margin:8px auto;position:relative}.tq svg{display:block;width:100%}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#000;font:800 12px/1 system-ui;font-style:normal;margin-left:6px;vertical-align:middle}
+.tq .pin{position:absolute;top:-8px;right:-8px;margin:0}
+.tm .tk{font-size:26px;margin-top:8px}.tm .nm{font-weight:800;font-size:18px;margin-top:6px}.tm .inf{color:var(--mut);font-size:14px;margin-top:4px}
+.lg{margin:0}.lg li{padding:10px 0 10px 40px;border-top:1px solid var(--line)}.lg li:before{content:none}
+.lg li .pin{position:absolute;left:0;top:12px;margin:0}
+.lg b{display:block}.lg span{color:var(--mut);font-size:15px}
+.rs{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.rs:first-child{border:0}
+.rs i{font-style:normal;font-size:24px}.rs span{color:var(--mut);font-size:14px;display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin:8px 0 0}
+.pt{padding:10px 0 10px 0;border-top:1px solid var(--line)}.pt:first-of-type{border:0}.pt b{display:block}.pt span{color:var(--mut);font-size:15px}
+.stk{position:sticky;bottom:0;z-index:4;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.stk .btn{max-width:604px;margin:0 auto}
+
+.hidden{display:none!important}
+select{width:100%;padding:14px;background:#000;border:1px solid var(--line);color:var(--tx);margin:6px 0 14px;outline:0;font:inherit;border-radius:12px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a0a0a0 50%),linear-gradient(135deg,#a0a0a0 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+select:focus{border-color:var(--gold)}
+.hint{font-size:13px;color:var(--mut);margin:-8px 0 14px}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--tx);font-size:14px;margin:6px 0 12px}
+.check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#d9b45a}
+.message{display:none;border-radius:14px;padding:14px 16px;font-size:15px;margin:0 0 14px;border:1px solid var(--line)}
+.message.show{display:block}
+.message.info{background:#2a1d00;border-color:#6b4a00;color:#ffdca0}
+.message.success{background:#082a17;border-color:#14532d;color:#b8f5d0}
+.message.error{background:#2c0b0b;border-color:#6b1d1d;color:#ffb4b4}
+.secure{text-align:center;color:var(--mut);font-size:13px;margin-top:14px}.secure b{color:var(--ok)}
+
+/* Formulaire */
+.fm{margin-top:6px}
+.fm .f{margin-bottom:14px}
+.fm label{display:block;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#b5b5b5;margin:0 0 6px}
+.fm input:not([type=checkbox]),.fm select{display:block;width:100%;height:50px;padding:0 14px;margin:0;background:#0a0a0a;border:1px solid #2e2e2e;border-radius:12px;color:var(--tx);font:500 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;outline:0;transition:border-color .15s,box-shadow .15s,background .15s}
+.fm input::placeholder{color:#5f5f5f;font-weight:400}
+.fm input:not([type=checkbox]):hover,.fm select:hover{border-color:#444}
+.fm input:not([type=checkbox]):focus,.fm select:focus{border-color:var(--gold);background:#0e0e0e;box-shadow:0 0 0 3px rgba(217,180,90,.16)}
+.fm input:not([type=checkbox]):not(:placeholder-shown):valid{border-color:#3a3a3a}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm .ph{display:flex;gap:8px}.fm .ph select{flex:none;width:104px;padding:0 30px 0 12px}.fm .ph input{flex:1;min-width:0}
+.fm .pw{position:relative}.fm .pw input{padding-right:84px}
+.fm .pw button{position:absolute;right:6px;top:6px;height:38px;width:auto;margin:0;padding:0 12px;border:0;border-radius:9px;background:#1b1b1b;color:#cfcfcf;font:600 12px system-ui;cursor:pointer}
+.fm .pw button:hover{background:#262626;color:#fff}
+.fm .hint{font-size:12.5px;color:#8a8a8a;margin:6px 2px 0}
+.fm .check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;padding:12px 14px;background:#0a0a0a;border:1px solid #262626;border-radius:12px;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:400;color:#cfcfcf;line-height:1.45;cursor:pointer}
+.fm .check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#d9b45a}
+.fm .btn{height:52px;padding:0;display:grid;place-items:center;margin-top:0;letter-spacing:.4px;box-shadow:0 6px 20px rgba(255,255,255,.06)}
+@media(max-width:380px){.fm .two{grid-template-columns:1fr}}
+.card .fm select{background-image:linear-gradient(45deg,transparent 50%,#a0a0a0 50%),linear-gradient(135deg,#a0a0a0 50%,transparent 50%);background-position:calc(100% - 17px) 22px,calc(100% - 12px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+
+.top .lk{background:none;border:0;font:inherit;font-size:14px;color:var(--mut);cursor:pointer;padding:0}
+.status{display:none;border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:14px;line-height:1.45;border:1px solid var(--line)}
+.status.show{display:block}.status.info{background:#2a1d00;border-color:#6b4a00;color:#ffdca0}
+.status.ok{background:#082a17;border-color:#14532d;color:#b8f5d0}.status.error{background:#2c0b0b;border-color:#6b1d1d;color:#ffb4b4}
+.list{display:grid;gap:14px}.empty{padding:22px 16px;text-align:center;border:1px dashed #3a3a3a;border-radius:14px;color:var(--mut);font-size:14px}
+.ticket{position:relative;background:linear-gradient(160deg,#171717,#0b0b0b);border:1px solid #3a3017;border-radius:20px;overflow:hidden}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px dashed #3a3017}
+.ticket-head strong{font-size:13px;letter-spacing:1.5px;color:var(--gold)}
+.ticket-head .paid,.ticket-head .pending{font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:99px}
+.paid{background:#06301a;color:var(--ok)}.pending{background:#3a2a00;color:var(--warn)}
+.ticket-body{display:grid;grid-template-columns:1fr 128px;gap:14px;padding:16px;align-items:center}
+.meta{font-size:11px;letter-spacing:1.2px;color:var(--mut);text-transform:uppercase}
+.ticket-name{font-size:19px;font-weight:800;margin:3px 0 12px;overflow-wrap:anywhere}
+.code{font:700 20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;margin:3px 0 12px}
+.qrbox{background:#fff;border-radius:14px;width:128px;height:128px;display:grid;place-items:center;padding:8px}
+.qrbox canvas{width:100%!important;height:100%!important}
+.ticket-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.ticket-foot button{width:auto;height:38px;padding:0 16px;margin:0;border:0;border-radius:10px;background:linear-gradient(#fff,#cfcfcf);color:#000;font:700 14px system-ui;cursor:pointer}
+.ticket-foot .verify{background:transparent;color:var(--tx);border:1px solid #3a3a3a}
+button:disabled{opacity:.55}
+@media(max-width:420px){.ticket-body{grid-template-columns:1fr 108px}.qrbox{width:108px;height:108px}}
+</style></head><body>
+<div class="top"><div><a class="logo" href="index.html" style="text-decoration:none"><b>FX</b><small>TRADER</small></a><button class="lk" id="logout">Déconnexion</button></div></div>
+<main class="fade">
+<section class="hero" style="padding-bottom:10px"><span class="tag">13 &amp; 14 février 2027 · Formation pratique</span>
+<h1 style="font-size:30px">Mes <em>billets</em></h1>
+<p class="lead" style="font-size:16px;margin-bottom:16px">Réservez votre place, retrouvez vos billets et téléchargez-les sur votre téléphone. Chaque billet a son propre QR code.</p></section>
+
+<section class="card" style="padding:20px 18px">
+<h2 style="margin:0 0 4px;font-size:22px">Réserver une place</h2>
+<p class="sub" style="margin-bottom:16px">Saisissez le nom qui doit figurer sur le billet. Pour plusieurs places, répétez l’opération avec un nom par billet.</p>
+<div class="fm"><div class="f"><label for="attendee">Nom et prénom du participant</label>
+<input id="attendee" type="text" maxlength="120" autocomplete="name" placeholder="Ex. : Amadou Ouédraogo"></div>
+<button class="btn" id="reserve">Réserver ma place · 25 000 FCFA</button></div>
+<div id="message" class="status"></div></section>
+
+<section class="card" style="padding:20px 18px">
+<h2 style="margin:0 0 4px;font-size:22px">Vos billets</h2>
+<p class="sub" style="margin-bottom:16px">Vos billets restent attachés à votre compte : reconnectez-vous à tout moment pour les retrouver.</p>
+<div id="tickets" class="list"><div class="empty">Chargement de vos billets…</div></div>
+<button class="btn ghost" id="refresh" style="margin-top:14px">Actualiser mes billets</button></section>
+<p class="mut" style="text-align:center">Un billet n’est validé qu’après confirmation effective du paiement par SasPay. Gardez votre QR code et présentez-le à l’entrée.</p>
+</main>
+<footer>© 2027 FX TRADER · Bobo-Dioulasso, Burkina Faso</footer>
+<script>
+const BASE="https://edhfmgyqqrbgstmjvmlf.supabase.co/functions/v1";
+const token=localStorage.getItem("fxtrader_session_token");
+const participantRaw=localStorage.getItem("fxtrader_participant");
+const $=id=>document.getElementById(id);
+if(!token){location.replace("connexion.html");}
+function show(text,type="info"){const el=$("message");el.textContent=text;el.className="status show "+type;}
+function hide(){ $("message").className="status"; }
+async function post(url,body,auth=false){
+ const headers={"Content-Type":"application/json"};
+ if(auth)headers.Authorization="Bearer "+token;
+ const r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body)});
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(data.message||data.error||"Une erreur est survenue.");
+ return data;
+}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function drawQR(canvas,code){await QRCode.toCanvas(canvas,code,{width:216,margin:1,errorCorrectionLevel:"M",color:{dark:"#000000",light:"#ffffff"}});}
+function downloadTicket(ticket){
+ const node=document.querySelector('[data-ticket="'+ticket.id+'"]');
+ if(!node)return;
+ const canvas=node.querySelector("canvas");
+ if(!canvas){show("Le QR code n'est pas encore prêt. Actualisez la page.","error");return;}
+ const out=document.createElement("canvas");out.width=1000;out.height=560;
+ const ctx=out.getContext("2d");
+ ctx.fillStyle="#000";ctx.fillRect(0,0,out.width,out.height);
+ ctx.strokeStyle="#d9b45a";ctx.lineWidth=3;ctx.strokeRect(14,14,972,532);
+ ctx.fillStyle="#fff";ctx.font="italic 900 46px Arial";ctx.fillText("FX TRADER",45,90);
+ ctx.fillStyle="#d9b45a";ctx.font="bold 20px Arial";ctx.fillText("BILLET D'ACCÈS · 13 & 14 FÉVRIER 2027",45,125);
+ ctx.fillStyle="#fff";ctx.font="bold 42px Arial";ctx.fillText(ticket.attendee_name,45,225,640);
+ ctx.fillStyle="#d9b45a";ctx.font="bold 30px monospace";ctx.fillText(ticket.ticket_code,45,290);
+ ctx.fillStyle="#bbb";ctx.font="24px Arial";ctx.fillText("Formation pratique en trading · Maison de la Culture, Bobo-Dioulasso",45,355,660);
+ ctx.fillStyle="#3ddc84";ctx.font="bold 26px Arial";ctx.fillText("25 000 FCFA · PAYÉ",45,430);
+ ctx.fillStyle="#888";ctx.font="18px Arial";ctx.fillText("Présentez ce QR code à l'entrée.",45,490);
+ ctx.fillStyle="#fff";ctx.fillRect(725,170,235,235);ctx.drawImage(canvas,735,180,215,215);
+ const a=document.createElement("a");a.download="FX-TRADER-"+ticket.ticket_code+".png";a.href=out.toDataURL("image/png");a.click();
+}
+let currentTickets=[];
+async function loadTickets(){
+ try{
+  const data=await post(BASE+"/fx-tickets",{action:"list",token});
+  currentTickets=Array.isArray(data.tickets)?data.tickets:[];
+  const root=$("tickets");
+  if(!currentTickets.length){root.innerHTML='<div class="empty">Vous n’avez pas encore de billet. Cliquez sur « Réserver ma place » pour commencer.</div>';return;}
+  root.innerHTML="";
+  for(const t of currentTickets){
+   const isPaid=t.status==="paid";
+   const card=document.createElement("article");card.className="ticket";card.dataset.ticket=t.id;
+   card.innerHTML=
+    '<div class="ticket-head"><strong>FX TRADER · BILLET</strong><span class="'+(isPaid?"paid":"pending")+'">'+(isPaid?"PAIEMENT CONFIRMÉ":"EN ATTENTE")+'</span></div>'+
+    '<div class="ticket-body"><div><div class="meta">Participant</div><div class="ticket-name">'+safe(t.attendee_name)+'</div><div class="meta">Numéro du billet</div><div class="code">'+safe(t.ticket_code)+'</div><div class="meta">13 &amp; 14 février 2027 · Formation pratique</div></div>'+
+    '<div class="qrbox">'+(isPaid?'<canvas width="108" height="108"></canvas>':'<span style="font-size:11px;color:#555;text-align:center">QR disponible après paiement</span>')+'</div></div>'+
+    '<div class="ticket-foot"><span>'+(isPaid?"Billet valide":"Finalisez votre paiement")+'</span>'+(isPaid?'<button class="download">Télécharger</button>':'<button class="verify">Vérifier</button>')+'</div>';
+   root.appendChild(card);
+   if(isPaid){const canvas=card.querySelector("canvas");await drawQR(canvas,t.ticket_code);card.querySelector(".download").addEventListener("click",()=>downloadTicket(t));}
+   else card.querySelector(".verify").addEventListener("click",()=>verifyTicket(t.id));
+  }
+ }catch(e){$("tickets").innerHTML='<div class="empty">'+safe(e.message)+'</div>';}
+}
+async function verifyTicket(ticketId){
+ try{
+  show("Vérification du paiement auprès de SasPay…");
+  const result=await post(BASE+"/fx-pay",{action:"verify_ticket",token,ticket_id:ticketId});
+  if(result.paid){show("Paiement confirmé. Votre billet est disponible ci-dessous.","ok");}
+  else show("Le paiement n'est pas encore confirmé. Si vous venez de payer, patientez puis actualisez.","info");
+  await loadTickets();
+ }catch(e){show(e.message,"error");}
+}
+$("reserve").addEventListener("click",async()=>{
+ const name=$("attendee").value.trim();
+ if(name.length<2){show("Veuillez saisir le nom complet du participant.","error");$("attendee").focus();return;}
+ const btn=$("reserve");btn.disabled=true;btn.textContent="Préparation du paiement…";hide();
+ try{
+  const returnUrl=location.origin+location.pathname+"?retour=1";
+  const result=await post(BASE+"/fx-pay",{action:"create_ticket",token,attendee_name:name,return_url:returnUrl});
+  if(!result.checkout_url||!result.ticket_id)throw new Error("La session de paiement n'a pas été créée correctement.");
+  sessionStorage.setItem("fxtrader_pending_ticket",result.ticket_id);
+  location.href=result.checkout_url;
+ }catch(e){show(e.message,"error");btn.disabled=false;btn.textContent="Réserver ma place · 25 000 FCFA";}
+});
+$("refresh").addEventListener("click",loadTickets);
+$("logout").addEventListener("click",async()=>{
+ try{await post(BASE+"/fx-trader-auth",{action:"logout"},true);}catch(_){}
+ localStorage.removeItem("fxtrader_session_token");localStorage.removeItem("fxtrader_participant");location.replace("connexion.html");
+});
+(async()=>{
+ const params=new URLSearchParams(location.search);
+ const ticketId=params.get("ticket_id")||sessionStorage.getItem("fxtrader_pending_ticket");
+ if(params.get("retour")==="1"&&ticketId){
+  history.replaceState({},document.title,location.pathname);
+  show("Retour de SasPay : vérification du paiement…");
+  await verifyTicket(ticketId);
+  sessionStorage.removeItem("fxtrader_pending_ticket");
+ }else await loadTickets();
+})();
+</script></body></html>
