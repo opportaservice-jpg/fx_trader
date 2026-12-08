@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000">
+<title>Inscription – FX TRADER COMMUNITY</title>
+<style>
+:root{--bg:#fff;--tx:#111827;--mut:#5b6472;--line:#e5e7eb;--card:#fff;--soft:#f8f8f6;--gold:#a8791a;--gold2:#d9b45a;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top>div{max-width:640px;margin:auto;padding:11px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-style:italic;font-weight:900;line-height:1;color:#111;text-decoration:none}
+.logo b{font-size:24px;display:block;letter-spacing:1px}.logo small{font-size:10px;letter-spacing:2.6px;display:block;color:var(--gold);font-weight:800}
+.top .lk{color:var(--mut);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
+main{max-width:640px;margin:0 auto;padding:0 18px 48px}
+.hero{padding:40px 0 24px;text-align:center;position:relative}
+.hero:before{content:"";position:absolute;inset:0 -18px auto;height:240px;background:radial-gradient(60% 100% at 50% 0,rgba(217,180,90,.18),transparent);pointer-events:none}
+.tag{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:18px;position:relative}
+h1{font-size:34px;line-height:1.15;margin:0 0 14px;letter-spacing:-.5px;position:relative}
+h1 em{font-style:normal;color:var(--gold)}
+.hero h1{font-size:38px}.hero .lead{font-size:18px}
+.lead{color:var(--mut);margin:0 0 24px;position:relative}
+h2{font-size:22px;margin:36px 0 6px;letter-spacing:-.3px}h2.k{font-size:26px;margin-top:48px}
+.big{font-size:17px;line-height:1.75}.sub{color:var(--mut);margin:0 0 16px;font-size:15px}.mut{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tile span{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}.tile b{font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px rgba(17,24,39,.04)}
+.day{border-left:4px solid var(--gold2)}.day h3{margin:0 0 2px;font-size:17px}.day .d{color:var(--gold);font-weight:600;font-size:13px;margin-bottom:8px;display:block}
+.pt{padding:10px 0;border-top:1px solid var(--line)}.pt:first-of-type{border:0}.pt b{display:block}.pt span{color:var(--mut);font-size:15px}
+ul{padding:0;margin:8px 0 0;list-style:none}li{padding:5px 0 5px 26px;position:relative}
+li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.price{font-size:40px;font-weight:800;letter-spacing:-1px}.price small{font-size:15px;color:var(--mut);font-weight:500}
+.btn{display:block;width:100%;padding:16px;border:0;background:#111827;color:#fff;font:700 16px system-ui,-apple-system,sans-serif;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none;border-radius:14px;box-shadow:0 6px 18px rgba(17,24,39,.18)}
+.btn:hover{background:#000}.btn.ghost{background:#fff;color:var(--tx);border:1px solid #d1d5db;box-shadow:none;font-weight:600}.btn.ghost:hover{background:#f9fafb}
+.btn.wa{background:#25d366;color:#06361a;box-shadow:0 6px 18px rgba(37,211,102,.28)}.btn.wa:hover{background:#1fbd5a}
+.btn:disabled,button:disabled{opacity:.55;cursor:wait}
+.note{border-radius:14px;padding:14px 16px;font-size:15px;margin:14px 0;border:1px solid}
+.n-ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.n-w{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.b-w{background:#3a2a00;color:#ffb020}.b-o{background:#06301a;color:#3ddc84}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc{display:flex;gap:14px}.sc .n{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--gold2);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.sc b{display:block;font-size:17px}.sc p{margin:2px 0 0;color:var(--mut)}
+.rs{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.rs:first-child{border:0}.rs i{font-style:normal;font-size:24px}.rs span{color:var(--mut);font-size:14px;display:block}
+.tm{position:relative;background:linear-gradient(160deg,#1c1c1c,#0a0a0a);color:#f4f4f4;border:1px solid #3a3017;border-radius:22px;padding:22px 18px;text-align:center;overflow:hidden;margin:18px 0;box-shadow:0 18px 40px rgba(17,24,39,.22)}
+.tm .wm{position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold2);color:#000;font-size:11px;font-weight:800;letter-spacing:2px;padding:3px 40px}
+.tm .hd{margin-bottom:12px}.tm .logo{color:#fff}.tm .logo small{color:var(--gold2)}
+.tq{background:#fff;border-radius:14px;padding:10px;width:176px;margin:8px auto;position:relative}.tq svg{display:block;width:100%}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold2);color:#000;font:800 12px/1 system-ui;font-style:normal;margin-left:6px;vertical-align:middle}
+.tq .pin{position:absolute;top:-8px;right:-8px;margin:0}
+.tk{text-align:center;font-size:24px;font-weight:800;letter-spacing:2px}.tm .tk{font-size:26px;margin-top:8px}
+.tm .nm{font-weight:800;font-size:18px;margin-top:6px}.tm .inf{color:#a8a8a8;font-size:14px;margin-top:4px}
+.lg{margin:0}.lg li{padding:10px 0 10px 40px;border-top:1px solid var(--line)}.lg li:before{content:none}.lg li .pin{position:absolute;left:0;top:12px;margin:0}
+.lg b{display:block}.lg span{color:var(--mut);font-size:15px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin:8px 0 0}
+.stk{position:sticky;bottom:0;z-index:4;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.stk .btn{max-width:604px;margin:0 auto}
+.help{text-align:center;background:var(--soft)}.help b{font-size:18px}.help p{margin:4px 0 8px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 30px}
+.fade{animation:f .4s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.fm{margin-top:6px}.fm .f{margin-bottom:14px}
+.fm label{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#4b5563;margin:0 0 6px}
+.fm input:not([type=checkbox]),.fm select{display:block;width:100%;height:50px;padding:0 14px;margin:0;background:#fff;border:1px solid #d1d5db;border-radius:12px;color:var(--tx);font:500 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;outline:0;transition:border-color .15s,box-shadow .15s}
+.fm input::placeholder{color:#9ca3af;font-weight:400}
+.fm input:not([type=checkbox]):hover,.fm select:hover{border-color:#9ca3af}
+.fm input:not([type=checkbox]):focus,.fm select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,90,.28)}
+.fm select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#6b7280 50%),linear-gradient(135deg,#6b7280 50%,transparent 50%);background-position:calc(100% - 17px) 22px,calc(100% - 12px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm .ph{display:flex;gap:8px}.fm .ph select{flex:none;width:104px;padding:0 30px 0 12px}.fm .ph input{flex:1;min-width:0}
+.fm .pw{position:relative}.fm .pw input{padding-right:84px}
+.fm .pw button{position:absolute;right:6px;top:6px;height:38px;width:auto;margin:0;padding:0 12px;border:0;border-radius:9px;background:#f3f4f6;color:#374151;font:600 12px system-ui;cursor:pointer}.fm .pw button:hover{background:#e5e7eb}
+.hint{font-size:12.5px;color:#6b7280;margin:6px 2px 0}
+.fm .check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:400;color:#374151;line-height:1.45;cursor:pointer}
+.fm .check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#a8791a}
+.fm .btn{height:52px;padding:0;display:grid;place-items:center;margin-top:0}
+@media(max-width:380px){.fm .two{grid-template-columns:1fr}}
+.message,.status{display:none;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.45;border:1px solid var(--line)}
+.message.show,.status.show,.message.info,.message.success,.message.error{display:block}
+.message.info,.status.info{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.message.success,.status.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.message.error,.status.error{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.secure{text-align:center;color:var(--mut);font-size:13px;margin-top:14px}.secure b{color:var(--ok)}
+.err{color:var(--bad);font-size:14px;min-height:22px}
+.list{display:grid;gap:14px}.empty{padding:22px 16px;text-align:center;border:1px dashed #d1d5db;border-radius:14px;color:var(--mut);font-size:14px;background:var(--soft)}
+.ticket{position:relative;background:linear-gradient(160deg,#1c1c1c,#0a0a0a);color:#f4f4f4;border:1px solid #3a3017;border-radius:20px;overflow:hidden;box-shadow:0 14px 32px rgba(17,24,39,.2)}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px dashed #3a3017}
+.ticket-head strong{font-size:12px;letter-spacing:1.4px;color:var(--gold2)}
+.ticket-head .paid,.ticket-head .pending{font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:99px}
+.paid{background:#06301a;color:#3ddc84}.pending{background:#3a2a00;color:#ffb020}
+.ticket-body{display:grid;grid-template-columns:1fr 128px;gap:14px;padding:16px;align-items:center}
+.meta{font-size:11px;letter-spacing:1.2px;color:#a8a8a8;text-transform:uppercase}
+.ticket-name{font-size:19px;font-weight:800;margin:3px 0 12px;overflow-wrap:anywhere}
+.code{font:700 20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;margin:3px 0 12px;color:var(--gold2)}
+.qrbox{background:#fff;border-radius:14px;width:128px;height:128px;display:grid;place-items:center;padding:8px}.qrbox canvas{width:100%!important;height:100%!important}
+.ticket-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #2a2a2a;font-size:14px;color:#a8a8a8}
+.ticket-foot button{width:auto;height:38px;padding:0 16px;margin:0;border:0;border-radius:10px;background:#fff;color:#000;font:700 14px system-ui;cursor:pointer}
+.ticket-foot .verify{background:transparent;color:#eee;border:1px solid #555}
+@media(max-width:420px){.ticket-body{grid-template-columns:1fr 108px}.qrbox{width:108px;height:108px}}
+</style></head><body>
+<div class="top"><div><a class="logo" href="index.html" style="text-decoration:none"><b>FX</b><small>TRADER COMMUNITY</small></a><a class="lk" href="connexion.html">Connexion</a></div></div>
+<main class="fade">
+<section class="hero" style="padding-bottom:10px"><span class="tag">Inscription officielle</span>
+<h1 style="font-size:30px">Réservez votre place<br>à la <em>formation</em></h1>
+<p class="lead" style="font-size:16px;margin-bottom:16px">Deux journées de formation pratique pour développer vos compétences en trading.</p>
+<div class="tile" style="display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 16px"><div><span>27 &amp; 28 février 2027</span><b>Maison de la Culture</b></div><b style="font-size:20px;color:var(--gold)">25 000 FCFA</b></div></section>
+
+<div class="card" style="padding:20px 18px">
+<h2 style="margin:0 0 4px;font-size:22px">Créer mon compte</h2>
+<p class="sub" style="margin-bottom:16px">Une minute suffit. Vous passez ensuite au paiement sécurisé.</p>
+<div id="message" class="message" role="status"></div>
+<form id="signupForm" class="fm">
+<div class="two">
+<div class="f"><label for="firstName">Prénom</label><input id="firstName" name="first_name" autocomplete="given-name" placeholder="Awa" maxlength="60" required></div>
+<div class="f"><label for="lastName">Nom</label><input id="lastName" name="last_name" autocomplete="family-name" placeholder="Traoré" maxlength="60" required></div></div>
+<div class="f"><label for="phone">Téléphone</label>
+<div class="ph"><select id="countryType" name="country_type" aria-label="Pays"><option value="BF">🇧🇫 +226</option><option value="OTHER">Autre</option></select>
+<input id="phone" name="phone_number" type="tel" inputmode="tel" autocomplete="tel" placeholder="8 chiffres" maxlength="30" required></div>
+<div class="hint" id="phoneHint">Pour le Burkina Faso, saisissez les 8 chiffres du numéro, sans indicatif.</div></div>
+<div class="f hidden" id="countryNameWrap"><label for="countryName">Nom du pays</label><input id="countryName" name="country_name" placeholder="Ex. Côte d’Ivoire" maxlength="80"></div>
+<div class="two">
+<div class="f"><label for="password">Mot de passe</label><div class="pw"><input id="password" name="password" type="password" autocomplete="new-password" placeholder="8 caractères min." minlength="8" maxlength="128" required><button type="button" data-eye="password">Afficher</button></div></div>
+<div class="f"><label for="confirmPassword">Confirmation</label><div class="pw"><input id="confirmPassword" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Répétez-le" minlength="8" maxlength="128" required><button type="button" data-eye="confirmPassword">Afficher</button></div></div></div>
+<label class="check"><input id="terms" type="checkbox" required><span>Je confirme que mes informations sont exactes et je m’inscris à la formation FX TRADER COMMUNITY.</span></label>
+<button id="submitBtn" class="btn" type="submit">CRÉER MON COMPTE ET PAYER</button>
+</form>
+<div class="secure"><b>●</b> Paiement sécurisé SasPay · Vos données sont protégées</div></div>
+<a class="btn ghost" href="connexion.html">J’ai déjà un compte</a>
+<p class="mut" style="text-align:center;margin-top:14px">Ne communiquez jamais votre mot de passe à une autre personne.</p>
+<div class="card help"><b>Une question ? Besoin d’aide ?</b><p>Notre équipe vous répond directement sur WhatsApp.</p><a class="btn wa" href="https://wa.me/22607940067?text=Bonjour%20FX%20TRADER%20COMMUNITY%20%F0%9F%91%8B%2C%20j%E2%80%99ai%20une%20question%20concernant%20la%20formation%20des%2027%20et%2028%20f%C3%A9vrier%202027." target="_blank" rel="noopener">Contacter l’équipe sur WhatsApp</a></div>
+</main>
+<footer>© 2027 FX TRADER COMMUNITY · Bobo-Dioulasso, Burkina Faso</footer>
+<script>
+const SUPABASE_URL = "https://edhfmgyqqrbgstmjvmlf.supabase.co";
+const AUTH_URL = SUPABASE_URL + "/functions/v1/fx-trader-auth";
+const PAY_URL = SUPABASE_URL + "/functions/v1/fx-pay";
+const TOKEN_KEY = "fxtrader_participant_token";
+
+const form = document.getElementById("signupForm");
+const msg = document.getElementById("message");
+const btn = document.getElementById("submitBtn");
+const countryType = document.getElementById("countryType");
+const countryNameWrap = document.getElementById("countryNameWrap");
+const countryName = document.getElementById("countryName");
+const phone = document.getElementById("phone");
+const phoneHint = document.getElementById("phoneHint");
+
+function showMessage(text, type="info") {
+  msg.textContent = text;
+  msg.className = "message show " + type;
+}
+function setBusy(busy, label) {
+  btn.disabled = busy;
+  btn.textContent = busy ? label : "CRÉER MON COMPTE ET PAYER";
+}
+function headers(token) {
+  const h = {"Content-Type":"application/json"};
+  // Aucun secret ni clé Supabase n'est placé dans cette page.
+  // Le token ci-dessous est le jeton personnel de session du participant,
+  // pas une clé de projet.
+  if (token) h.Authorization = "Bearer " + token;
+  return h;
+}
+async function callFunction(url, body, token) {
+  const h = headers(token);
+  const response = await fetch(url, {method:"POST", headers:h, body:JSON.stringify(body)});
+  const data = await response.json().catch(()=>({}));
+  if (!response.ok) {
+    const messages = {
+      401:"Session invalide. Recommencez l’inscription.",
+      409:"Un compte existe déjà avec ce numéro.",
+      502:"Le service de paiement est momentanément indisponible. Réessayez plus tard."
+    };
+    throw new Error(data.message || messages[response.status] || "Une erreur est survenue. Réessayez.");
+  }
+  return data;
+}
+countryType.addEventListener("change", () => {
+  const other = countryType.value === "OTHER";
+  countryNameWrap.classList.toggle("hidden", !other);
+  countryName.required = other;
+  phone.placeholder = other ? "+2250700000000" : "8 chiffres";
+  phoneHint.textContent = other
+    ? "Saisissez le numéro complet au format international, avec + et l’indicatif du pays."
+    : "Pour le Burkina Faso, saisissez les 8 chiffres du numéro, sans indicatif.";
+});
+
+async function verifyReturn() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("payment_return") !== "1") return;
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    showMessage("Retour du paiement détecté, mais votre session n’est pas disponible sur cet appareil. Connectez-vous pour vérifier le paiement.", "info");
+    return;
+  }
+  form.classList.add("hidden");
+  showMessage("Vérification du paiement auprès du serveur…", "info");
+  try {
+    const result = await callFunction(PAY_URL, {action:"verify", token}, token);
+    if (result.paid) {
+      showMessage("PAIEMENT CONFIRMÉ : le serveur a validé votre paiement. Votre inscription est confirmée. Redirection vers vos billets…", "success");
+      setTimeout(()=>{location.href="billet.html"},2500);
+    } else {
+      form.classList.remove("hidden");
+      showMessage("Le paiement n’est pas encore confirmé. Attendez quelques instants puis relancez la vérification depuis votre espace participant. Ne payez pas une deuxième fois immédiatement.", "info");
+    }
+  } catch (e) {
+    form.classList.remove("hidden");
+    showMessage(e.message, "error");
+  }
+}
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const first = document.getElementById("firstName").value.trim();
+  const last = document.getElementById("lastName").value.trim();
+  const pass = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  if (pass !== confirm) { showMessage("Les deux mots de passe ne correspondent pas.", "error"); return; }
+  if (!document.getElementById("terms").checked) { showMessage("Veuillez confirmer les informations avant de continuer.", "error"); return; }
+
+  setBusy(true, "CRÉATION DU COMPTE…");
+  showMessage("Création de votre compte…", "info");
+  try {
+    const signup = await callFunction(AUTH_URL, {
+      action:"signup",
+      first_name:first,
+      last_name:last,
+      country_type:countryType.value,
+      country_name:countryType.value === "OTHER" ? countryName.value.trim() : "Burkina Faso",
+      phone_number:phone.value.trim(),
+      password:pass,
+      password_confirmation:confirm
+    });
+    if (!signup.ok || !signup.session?.token) throw new Error("Le compte a été créé, mais la session n’a pas été reçue. Contactez le support avant de recommencer.");
+    const token = signup.session.token;
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem("fxtrader_session_token", token);
+    setBusy(true, "PRÉPARATION DU PAIEMENT…");
+    const returnUrl = location.origin + location.pathname + "?payment_return=1";
+    const payment = await callFunction(PAY_URL, {action:"create", token, return_url:returnUrl}, token);
+    if (!payment.checkout_url || !/^https:\/\//i.test(payment.checkout_url)) throw new Error("Le lien de paiement reçu est invalide. Votre compte est créé; reconnectez-vous pour reprendre le paiement.");
+    showMessage("Compte créé. Redirection vers SasPay…", "success");
+    location.href = payment.checkout_url;
+  } catch (e) {
+    showMessage(e.message || "Une erreur est survenue.", "error");
+    setBusy(false);
+  }
+});
+verifyReturn();
+</script>
+<script>document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=document.getElementById(b.dataset.eye),h=i.type==="password";i.type=h?"text":"password";b.textContent=h?"Masquer":"Afficher"})</script>
+</body></html>
